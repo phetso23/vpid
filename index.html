@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bokang ❤️</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+background:linear-gradient(to right, #ff758c, #ff7eb3);
+font-family:Arial, sans-serif;
+text-align:center;
+overflow:hidden;
+color:white;
+}
+
+.container{
+margin-top:100px;
+animation:fadeIn 2s;
+}
+
+h1{
+font-size:50px;
+}
+
+p{
+font-size:24px;
+}
+
+button{
+font-size:20px;
+padding:15px 30px;
+margin:20px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#yesBtn{
+background:red;
+color:white;
+}
+
+#yesBtn:hover{
+background:darkred;
+transform:scale(1.2);
+}
+
+#noBtn{
+background:white;
+color:red;
+position:absolute;
+}
+
+.nextBtn{
+background:white;
+color:#ff4d6d;
+}
+
+.nextBtn:hover{
+transform:scale(1.1);
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.heart{
+position:absolute;
+color:red;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+
+<h1>Bokang ❤️</h1>
+
+<h1>Will you be my Valentine?</h1>
+
+<button id="yesBtn" onclick="startQuestions()">YES ❤️</button>
+<button id="noBtn" onmouseover="moveButton()">NO 💔</button>
+
+</div>
+
+<script>
+
+var questions = [
+
+"Bokie ❤️ would you be my Valentine and let me be yours completely?",
+
+"Babe… would you spend the night with me, just you and me together? 🌙",
+
+"My love ❤️ would you let me hold you close and feel your warmth beside me?",
+
+"Bokie… would you fall asleep in my arms and let me protect you all night? 🤗",
+
+"Babe, would you let me kiss you gently and make you feel loved? 💋",
+
+"My Bokie ❤️ would you share intimate, beautiful moments with me tonight?",
+
+"Babe… would you be mine tonight, tomorrow, and always? 💍"
+
+];
+
+
+var index = 0;
+
+function startQuestions(){
+showQuestion();
+createHearts();
+}
+
+function showQuestion(){
+
+if(index < questions.length){
+
+document.getElementById("main").innerHTML = `
+<h1>${questions[index]}</h1>
+<button class="nextBtn" onclick="nextQuestion()">Yes ❤️</button>
+`;
+
+index++;
+
+}else{
+
+document.getElementById("main").innerHTML = `
+<h1>I can't wait to spend beautiful moments with you Bokang ❤️</h1>
+<p>You mean everything to me 💖</p>
+`;
+
+}
+
+}
+
+function nextQuestion(){
+showQuestion();
+}
+
+function moveButton(){
+
+var button = document.getElementById("noBtn");
+
+var x = Math.random() * (window.innerWidth - 100);
+var y = Math.random() * (window.innerHeight - 50);
+
+button.style.left = x + "px";
+button.style.top = y + "px";
+
+}
+
+function createHearts(){
+
+setInterval(function(){
+
+var heart = document.createElement("div");
+
+heart.className = "heart";
+heart.innerHTML = "❤️";
+
+heart.style.left = Math.random()*100 + "vw";
+heart.style.fontSize = Math.random()*30 + 20 + "px";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+heart.remove();
+},5000);
+
+},300);
+
+}
+
+</script>
+
+</body>
+</html>
